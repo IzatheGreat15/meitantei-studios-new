@@ -1,19 +1,74 @@
 @import "tailwindcss";
 
+/* Dark mode is driven by a `.dark` class on <html> (see ThemeToggle + layout script) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens, modelled on solaris.software's structure (page / heading /
+ * body / accent / borders) but coloured from the Meitantei Studios mark:
+ *   electric blue #0A3BFF · mid blue #1E7BFF · cyan #4FD1F5
+ */
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --brand: #1d4ed8;
-  --brand-hover: #1e40af;
-  --brand-light: #eff6ff;
+  /* Light theme */
+  --bg-page: #ffffff;
+  --bg-subtle: #f4f6fb;
+  --text-heading: #0a0b10;
+  --text-body: #4b5162;
+  --text-supporting: #6b7285;
+
+  --accent: #0a3bff; /* buttons, active links */
+  --accent-bright: #1e7bff; /* hover */
+  --accent-text-from: #0a3bff; /* headline highlight gradient */
+  --accent-text-to: #1e7bff;
+  --on-accent: #ffffff;
+
+  --surface-card: #0a0b1005;
+  --border-soft: #0a0b1012;
+  --border-card: #0a0b101f;
+}
+
+.dark {
+  /* Dark theme: Solaris-style near-black */
+  --bg-page: #090909;
+  --bg-subtle: #0f0f10;
+  --text-heading: #f2f6fff0;
+  --text-body: #b6bbc6;
+  --text-supporting: #d6e4ffcc;
+
+  --accent: #0a3bff;
+  --accent-bright: #1e7bff;
+  --accent-text-from: #1e7bff;
+  --accent-text-to: #4fd1f5;
+  --on-accent: #ffffff;
+
+  --surface-card: #ffffff08;
+  --border-soft: #ffffff12;
+  --border-card: #ffffff17;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-brand: var(--brand);
-  --color-brand-hover: var(--brand-hover);
-  --color-brand-light: var(--brand-light);
+  --color-page: var(--bg-page);
+  --color-subtle: var(--bg-subtle);
+  --color-heading: var(--text-heading);
+  --color-body: var(--text-body);
+  --color-supporting: var(--text-supporting);
+  --color-accent: var(--accent);
+  --color-accent-bright: var(--accent-bright);
+  --color-on-accent: var(--on-accent);
+  --color-surface-card: var(--surface-card);
+  --color-line-soft: var(--border-soft);
+  --color-line: var(--border-card);
+
+  /* Fixed brand colours from the logo, for use regardless of theme */
+  --color-brand: #0a3bff;
+  --color-brand-mid: #1e7bff;
+  --color-brand-cyan: #4fd1f5;
+
+  --font-sans: var(--font-satoshi), "Source Sans Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-ui: var(--font-satoshi), "Source Sans Pro", ui-sans-serif, sans-serif;
+  --font-display: var(--font-clash), var(--font-satoshi), ui-sans-serif, sans-serif;
+  /* Solaris sets its hero in Avenir Next where available, falling back to Satoshi */
+  --font-hero: "Avenir Next", "Helvetica Neue", var(--font-satoshi), ui-sans-serif, sans-serif;
 }
 
 * {
@@ -22,58 +77,21 @@
 
 html {
   min-height: 100%;
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-page);
+  color: var(--text-body);
+  font-family: var(--font-sans);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-@media print {
-  /* Hide everything on the page */
-  body * {
-    visibility: hidden !important;
-  }
-
-  /* Show only the quote content */
-  #quote-print-content,
-  #quote-print-content * {
-    visibility: visible !important;
-  }
-
-  /* Make the quote content fill the printed page */
-  #quote-print-content {
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 100% !important;
-    height: auto !important;
-    max-height: none !important;
-    overflow: visible !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    background: white !important;
-  }
-
-  /* Avoid clipping and unnecessary scrollbars */
-  #quote-print-content * {
-    overflow: visible;
-  }
-
-  /* Keep table rows together when possible */
-  #quote-print-content tr {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  #quote-print-content table {
-    width: 100%;
-    border-collapse: collapse;
-  }
-
-  @page {
-    margin: 15mm;
-  }
+/* Headline highlight, following the logo's blue → cyan sweep */
+.text-accent-gradient {
+  background: linear-gradient(100deg, var(--accent-text-from) 0%, var(--accent-text-to) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }

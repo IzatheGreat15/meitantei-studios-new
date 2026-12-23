@@ -1,5 +1,4 @@
-import AgencyLandingPage from "./components/landing-page/AgencyLandingPage";
-
+import AgencyLandingPage from "./components/landing/AgencyLandingPage";
 
 export default function HomePage() {
   return <AgencyLandingPage />;
