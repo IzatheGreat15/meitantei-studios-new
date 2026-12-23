@@ -15,7 +15,7 @@ export async function generateMetadata(
   const study = getCaseStudy(slug);
   if (!study) return {};
   return {
-    title: `${study.client} case study | Meitantei Studios`,
+    title: `${study.client} Case Study | Meitantei Studios`,
     description: study.description,
   };
 }

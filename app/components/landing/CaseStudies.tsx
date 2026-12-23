@@ -76,7 +76,7 @@ export default function CaseStudies() {
                   aria-hidden="true"
                   className="mt-6 inline-flex items-center gap-2 font-ui text-[0.9rem] font-semibold text-brand transition-colors group-hover:text-brand-mid dark:text-brand-cyan dark:group-hover:text-white"
                 >
-                  Read case study
+                  Read Case Study
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </span>
               </div>

@@ -6,7 +6,7 @@ import { ArrowRight, Check } from "lucide-react";
  * To show a photo, add it to /public (e.g. /public/kathleen.jpg) and set
  * PHOTO to its path. Until then a monogram is shown.
  */
-const PHOTO: string | null = "/profile.jpg";
+const PHOTO: string | null = "/profile-hd.png";
 
 const NAME = "Kathleen";
 const ROLE = "Founder & developer";

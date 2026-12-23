@@ -102,17 +102,37 @@ export function MedoraMockup() {
 }
 
 export function KenzoMockup() {
-  const columns: { name: string; orders: { id: string; items: number; packed: number }[] }[] = [
-    { name: "New", orders: [{ id: "#1052", items: 4, packed: 0 }, { id: "#1053", items: 2, packed: 0 }] },
-    { name: "Packing", orders: [{ id: "#1049", items: 5, packed: 3 }, { id: "#1050", items: 3, packed: 1 }] },
-    { name: "Ready", orders: [{ id: "#1046", items: 6, packed: 6 }] },
+  type Order = { id: string; who: string; items: number; packed: number; changed?: boolean };
+  const columns: { name: string; orders: Order[] }[] = [
+    {
+      name: "New",
+      orders: [
+        { id: "#1052", who: "Teacher", items: 3, packed: 0 },
+        { id: "#1053", who: "Parent", items: 2, packed: 0 },
+      ],
+    },
+    {
+      name: "Packing",
+      orders: [
+        { id: "#1049", who: "Parent", items: 5, packed: 3 },
+        { id: "#1050", who: "Teacher", items: 3, packed: 1 },
+      ],
+    },
+    {
+      name: "Packed",
+      orders: [
+        { id: "#1046", who: "Teacher", items: 4, packed: 4 },
+        // Customer edited after packing: flagged to repack before delivery
+        { id: "#1047", who: "Parent", items: 4, packed: 3, changed: true },
+      ],
+    },
   ];
   return (
     <BrowserFrame url="kenzo yumfood / orders">
       <div className="p-4 font-ui">
         <div className="mb-3 flex items-center justify-between">
           <p className="text-xs font-semibold text-heading">Today&apos;s orders</p>
-          <StatusPill tone="info">Delivery run · 2:00 pm</StatusPill>
+          <StatusPill tone="info">Next school delivery</StatusPill>
         </div>
         <div className="grid grid-cols-3 gap-2">
           {columns.map((col) => (
@@ -121,23 +141,38 @@ export function KenzoMockup() {
                 {col.name} · {col.orders.length}
               </p>
               <div className="space-y-2">
-                {col.orders.map((o) => (
-                  <div key={o.id} className="rounded-md border border-line bg-page p-2 dark:bg-[#0b1438]">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold text-heading">{o.id}</span>
-                      {o.packed === o.items && <Check className="h-3 w-3 text-emerald-500" />}
+                {col.orders.map((o) => {
+                  const done = o.packed === o.items;
+                  return (
+                    <div
+                      key={o.id}
+                      className={`rounded-md border bg-page p-2 dark:bg-[#0b1438] ${
+                        o.changed ? "border-amber-400/60" : "border-line"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-[10px] font-bold text-heading">{o.id}</span>
+                        {done && !o.changed && <Check className="h-3 w-3 text-emerald-500" />}
+                      </div>
+                      <p className="mt-0.5 text-[9px] text-body">
+                        {o.who} · {o.packed}/{o.items} packed
+                      </p>
+                      {o.changed && (
+                        <p className="mt-1 inline-block rounded-full bg-amber-500/10 px-1.5 py-0.5 text-[8px] font-semibold text-amber-600 dark:text-amber-300">
+                          Order changed · repack
+                        </p>
+                      )}
+                      <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-line">
+                        <div
+                          className={`h-full rounded-full bg-linear-to-r ${
+                            o.changed ? "from-amber-500 to-amber-300" : "from-brand to-brand-cyan"
+                          }`}
+                          style={{ width: `${(o.packed / o.items) * 100}%` }}
+                        />
+                      </div>
                     </div>
-                    <p className="mt-0.5 text-[9px] text-body">
-                      {o.packed}/{o.items} packed
-                    </p>
-                    <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-line">
-                      <div
-                        className="h-full rounded-full bg-linear-to-r from-brand to-brand-cyan"
-                        style={{ width: `${(o.packed / o.items) * 100}%` }}
-                      />
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           ))}
